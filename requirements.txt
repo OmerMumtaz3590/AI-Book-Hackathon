@@ -1,0 +1,17 @@
+# Core dependencies for VLA module
+openai>=1.0.0
+speech-recognition>=3.10.0
+transformers>=4.35.0
+torch>=2.0.0
+
+# ROS 2 dependencies (rclpy should be installed with ROS 2)
+# rclpy>=3.0.0  # This is typically installed with ROS 2 setup
+
+# WebSockets for MCP server
+websockets>=11.0.0
+
+# Additional utilities
+numpy>=1.24.0
+pyyaml>=6.0
+requests>=2.31.0
+python-dotenv>=1.0.0

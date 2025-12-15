@@ -1,0 +1,50 @@
+{
+  "name": "vla-system",
+  "version": "1.0.0",
+  "description": "Vision-Language-Action System for controlling humanoid robots through voice commands",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "scripts": {
+    "start": "python -m src.vla.main",
+    "start:api": "python -m src.vla.main",
+    "start:mcp": "python -m src.vla.run_mcp_server",
+    "start:demo": "python -m src.vla.examples.end_to_end_demo",
+    "test": "pytest tests/",
+    "test:unit": "pytest tests/unit/",
+    "dev": "python -m src.vla.main --reload",
+    "dev:mcp": "python -m src.vla.run_mcp_server --host localhost --port 8080",
+    "install": "pip install -r requirements.txt",
+    "install:dev": "pip install -r requirements.txt && pip install pytest uvicorn",
+    "demo:audio": "echo 'Usage: npm run demo:audio -- <path-to-audio-file>'",
+    "demo:text": "echo 'Usage: npm run demo:text -- --command \"your command\"'",
+    "demo:interactive": "python -m src.vla.examples.end_to_end_demo interactive",
+    "demo:health": "python -m src.vla.examples.end_to_end_demo health",
+    "lint": "echo 'Python project - use appropriate Python linting tools like flake8 or pylint'",
+    "format": "echo 'Python project - use black, autopep8, or similar for formatting'",
+    "clean": "find . -type d -name __pycache__ -delete && find . -type f -name '*.pyc' -delete",
+    "docs": "echo 'Documentation available in docs/ directory'"
+  },
+  "keywords": [
+    "robotics",
+    "ai",
+    "voice",
+    "nlp",
+    "humanoid-robot",
+    "vision-language-action",
+    "vla",
+    "mcp",
+    "model-context-protocol"
+  ],
+  "author": "VLA System Team",
+  "license": "MIT",
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "type": "commonjs"
+}

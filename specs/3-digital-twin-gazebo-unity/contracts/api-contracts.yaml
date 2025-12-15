@@ -1,0 +1,301 @@
+# API Contracts: Digital Twin (Gazebo & Unity)
+
+## Simulation Management API
+
+### Create Simulation Environment
+**Endpoint**: `POST /api/simulations`
+**Description**: Create a new simulation environment with specified parameters
+
+**Request Body**:
+```json
+{
+  "name": "string",
+  "gravity_vector": {
+    "x": "number",
+    "y": "number",
+    "z": "number"
+  },
+  "collision_properties": {
+    "tolerance": "number",
+    "solver_iterations": "integer"
+  }
+}
+```
+
+**Response (201)**:
+```json
+{
+  "id": "string",
+  "name": "string",
+  "status": "created",
+  "created_at": "timestamp"
+}
+```
+
+### Start Simulation
+**Endpoint**: `POST /api/simulations/{id}/start`
+**Description**: Start a simulation environment
+
+**Response (200)**:
+```json
+{
+  "id": "string",
+  "status": "running",
+  "started_at": "timestamp"
+}
+```
+
+### Pause Simulation
+**Endpoint**: `POST /api/simulations/{id}/pause`
+**Description**: Pause a running simulation
+
+**Response (200)**:
+```json
+{
+  "id": "string",
+  "status": "paused"
+}
+```
+
+### Stop Simulation
+**Endpoint**: `POST /api/simulations/{id}/stop`
+**Description**: Stop a running simulation
+
+**Response (200)**:
+```json
+{
+  "id": "string",
+  "status": "stopped"
+}
+```
+
+## Physics Object API
+
+### Create Physics Object
+**Endpoint**: `POST /api/simulations/{simulation_id}/objects`
+**Description**: Add a physics object to a simulation environment
+
+**Request Body**:
+```json
+{
+  "name": "string",
+  "type": "string", // box, sphere, cylinder, mesh
+  "position": {
+    "x": "number",
+    "y": "number",
+    "z": "number"
+  },
+  "orientation": {
+    "x": "number",
+    "y": "number",
+    "z": "number",
+    "w": "number"
+  },
+  "mass": "number",
+  "material_properties": {
+    "friction": "number",
+    "restitution": "number"
+  }
+}
+```
+
+**Response (201)**:
+```json
+{
+  "id": "string",
+  "name": "string",
+  "simulation_id": "string",
+  "created_at": "timestamp"
+}
+```
+
+### Update Physics Object
+**Endpoint**: `PUT /api/simulations/{simulation_id}/objects/{object_id}`
+**Description**: Update physics object properties
+
+**Request Body**:
+```json
+{
+  "position": {
+    "x": "number",
+    "y": "number",
+    "z": "number"
+  },
+  "orientation": {
+    "x": "number",
+    "y": "number",
+    "z": "number",
+    "w": "number"
+  },
+  "velocity": {
+    "x": "number",
+    "y": "number",
+    "z": "number"
+  }
+}
+```
+
+**Response (200)**:
+```json
+{
+  "id": "string",
+  "updated_at": "timestamp",
+  "status": "updated"
+}
+```
+
+## Sensor API
+
+### Create Sensor
+**Endpoint**: `POST /api/simulations/{simulation_id}/sensors`
+**Description**: Add a sensor to an object in the simulation
+
+**Request Body**:
+```json
+{
+  "name": "string",
+  "type": "string", // lidar, depth_camera, imu
+  "parent_object_id": "string",
+  "position": {
+    "x": "number",
+    "y": "number",
+    "z": "number"
+  },
+  "orientation": {
+    "x": "number",
+    "y": "number",
+    "z": "number",
+    "w": "number"
+  },
+  "parameters": {
+    // Type-specific parameters
+  }
+}
+```
+
+**Response (201)**:
+```json
+{
+  "id": "string",
+  "name": "string",
+  "type": "string",
+  "parent_object_id": "string",
+  "created_at": "timestamp"
+}
+```
+
+### Get Sensor Data
+**Endpoint**: `GET /api/simulations/{simulation_id}/sensors/{sensor_id}/data`
+**Description**: Retrieve the latest sensor data
+
+**Response (200)**:
+```json
+{
+  "sensor_id": "string",
+  "timestamp": "timestamp",
+  "data_type": "string", // point_cloud, depth_image, imu
+  "data": {
+    // Sensor-specific data format
+  }
+}
+```
+
+## Humanoid API
+
+### Create Humanoid
+**Endpoint**: `POST /api/simulations/{simulation_id}/humanoids`
+**Description**: Add a humanoid model to the simulation
+
+**Request Body**:
+```json
+{
+  "name": "string",
+  "configuration": {
+    "links": ["array of link definitions"],
+    "joints": ["array of joint definitions"]
+  },
+  "position": {
+    "x": "number",
+    "y": "number",
+    "z": "number"
+  },
+  "orientation": {
+    "x": "number",
+    "y": "number",
+    "z": "number",
+    "w": "number"
+  }
+}
+```
+
+**Response (201)**:
+```json
+{
+  "id": "string",
+  "name": "string",
+  "simulation_id": "string",
+  "created_at": "timestamp"
+}
+```
+
+### Control Humanoid Joint
+**Endpoint**: `POST /api/simulations/{simulation_id}/humanoids/{humanoid_id}/joints/{joint_id}/control`
+**Description**: Control a specific joint of the humanoid
+
+**Request Body**:
+```json
+{
+  "target_position": "number",
+  "target_velocity": "number",
+  "max_effort": "number"
+}
+```
+
+**Response (200)**:
+```json
+{
+  "joint_id": "string",
+  "status": "command_sent",
+  "timestamp": "timestamp"
+}
+```
+
+## Simulation State API
+
+### Get Current State
+**Endpoint**: `GET /api/simulations/{id}/state`
+**Description**: Get the current state of the simulation
+
+**Response (200)**:
+```json
+{
+  "simulation_id": "string",
+  "timestamp": "timestamp",
+  "objects": [
+    {
+      "id": "string",
+      "position": {"x": "number", "y": "number", "z": "number"},
+      "orientation": {"x": "number", "y": "number", "z": "number", "w": "number"},
+      "velocity": {"x": "number", "y": "number", "z": "number"}
+    }
+  ],
+  "sensors": [
+    {
+      "id": "string",
+      "latest_data": "sensor_data_object"
+    }
+  ],
+  "humanoids": [
+    {
+      "id": "string",
+      "joint_states": [
+        {
+          "joint_id": "string",
+          "position": "number",
+          "velocity": "number"
+        }
+      ]
+    }
+  ]
+}
+```

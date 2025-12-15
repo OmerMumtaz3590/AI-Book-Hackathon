@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p docs/vla_module docs/references)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

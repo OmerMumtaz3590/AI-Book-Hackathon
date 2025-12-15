@@ -1,55 +1,58 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!-- SYNC IMPACT REPORT
+Version change: N/A -> 1.0.0
+Modified principles: N/A (new constitution)
+Added sections: Technical Accuracy, Reproducibility, Content Clarity, No Hallucination
+Removed sections: N/A
+Templates requiring updates:
+- .specify/templates/plan-template.md ✅ updated
+- .specify/templates/spec-template.md ✅ updated
+- .specify/templates/tasks-template.md ✅ updated
+- .specify/templates/commands/*.md ⚠ pending
+Follow-up TODOs: None
+-->
+
+# Physical AI & Humanoid Robotics Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Technical Accuracy
+All development and documentation must align with official documentation and technical specifications from ROS 2, NVIDIA Isaac, Gazebo, Unity, and other referenced platforms to ensure correctness and reliability.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Content Clarity for AI/CS Students
+All materials must be designed with educational accessibility in mind, using clear explanations, consistent terminology, and progressive complexity appropriate for advanced AI and Computer Science students.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Reproducibility of All Steps
+Every technical procedure, code example, and experimental setup must be fully reproducible with clear, step-by-step instructions, version specifications, and environment requirements.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. No Hallucinated APIs or Capabilities
+Development must strictly adhere to documented APIs and system capabilities without inventing or assuming non-existent features or functions that do not exist in the actual platforms.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Cross-Module Coherence
+All content across the four modules (ROS 2, Digital Twin, NVIDIA Isaac, VLA) and the capstone project must maintain consistent terminology, architectural patterns, and technical approaches.
 
-### [PRINCIPLE_6_NAME]
+### VI. Practical Implementation Focus
+All theoretical concepts must be grounded in practical implementation examples that demonstrate real-world application of embodied AI and humanoid robotics principles.
 
+## Technology Stack Requirements
 
-[PRINCIPLE__DESCRIPTION]
+The project must utilize the following core technologies:
+- ROS 2 (Robot Operating System 2) for robotics middleware and communication
+- Gazebo and/or Unity for digital twin simulation environments
+- NVIDIA Isaac ecosystem (Isaac Sim, Isaac ROS, synthetic data tools) for advanced robotics capabilities
+- Voice-based interaction systems (Whisper, VLA) for voice command processing
+- Navigation systems (Nav2) for autonomous movement
+- LLM-based planning systems for intelligent decision making
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Development Workflow
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+All development must follow a structured approach:
+- Content and code must be validated against actual platform capabilities
+- Each module must build upon previous modules while maintaining independence
+- Code examples must be tested in actual environments before inclusion
+- All experimental procedures must include validation steps and expected outcomes
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution governs all development activities for the Physical AI & Humanoid Robotics project. All content, code, and documentation must comply with these principles. Amendments to this constitution require explicit approval and must maintain the educational and technical integrity of the project. All pull requests and reviews must verify compliance with these principles before approval.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2025-12-07 | **Last Amended**: 2025-12-07

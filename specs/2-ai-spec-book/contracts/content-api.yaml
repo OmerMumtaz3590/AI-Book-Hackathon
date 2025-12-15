@@ -1,0 +1,314 @@
+openapi: 3.0.0
+info:
+  title: Spec-Driven Book Content API
+  description: API for managing and accessing content in the AI/Spec-Driven Book
+  version: 1.0.0
+servers:
+  - url: http://localhost:3000/api
+    description: Local development server
+
+paths:
+  /chapters:
+    get:
+      summary: Get all chapters
+      description: Retrieve a list of all chapters in the book
+      responses:
+        '200':
+          description: List of chapters
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Chapter'
+
+  /chapters/{chapterId}:
+    get:
+      summary: Get chapter by ID
+      description: Retrieve a specific chapter by its ID
+      parameters:
+        - name: chapterId
+          in: path
+          required: true
+          schema:
+            type: string
+          description: Unique identifier of the chapter
+      responses:
+        '200':
+          description: Chapter details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Chapter'
+        '404':
+          description: Chapter not found
+
+  /chapters/{chapterId}/sections:
+    get:
+      summary: Get sections of a chapter
+      description: Retrieve all sections within a specific chapter
+      parameters:
+        - name: chapterId
+          in: path
+          required: true
+          schema:
+            type: string
+          description: Unique identifier of the chapter
+      responses:
+        '200':
+          description: List of sections in the chapter
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Section'
+
+  /sections/{sectionId}:
+    get:
+      summary: Get section by ID
+      description: Retrieve a specific section by its ID
+      parameters:
+        - name: sectionId
+          in: path
+          required: true
+          schema:
+            type: string
+          description: Unique identifier of the section
+      responses:
+        '200':
+          description: Section details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Section'
+        '404':
+          description: Section not found
+
+  /citations:
+    get:
+      summary: Get all citations
+      description: Retrieve a list of all citations used in the book
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 0
+          description: Page number for pagination
+        - name: size
+          in: query
+          schema:
+            type: integer
+            default: 20
+          description: Number of citations per page
+      responses:
+        '200':
+          description: List of citations
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  content:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Citation'
+                  totalPages:
+                    type: integer
+                  totalElements:
+                    type: integer
+
+  /quality-checks:
+    get:
+      summary: Get quality checks
+      description: Retrieve quality check results for content elements
+      parameters:
+        - name: targetId
+          in: query
+          schema:
+            type: string
+          description: Filter by target content element ID
+        - name: type
+          in: query
+          schema:
+            type: string
+            enum: [clarity, accuracy, reproducibility, citation_validity, link_validity]
+          description: Filter by quality check type
+      responses:
+        '200':
+          description: List of quality checks
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/QualityCheck'
+
+components:
+  schemas:
+    Chapter:
+      type: object
+      required:
+        - id
+        - title
+        - order
+        - phase
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the chapter
+        title:
+          type: string
+          description: Chapter title
+        description:
+          type: string
+          description: Brief summary of chapter content
+        order:
+          type: integer
+          description: Position in the book sequence
+        phase:
+          type: string
+          enum: [Research, Foundation, Analysis, Synthesis]
+          description: The phase this chapter belongs to
+        sections:
+          type: array
+          items:
+            $ref: '#/components/schemas/Section'
+        navigationPath:
+          type: string
+          description: The navigation path for this chapter
+
+    Section:
+      type: object
+      required:
+        - id
+        - title
+        - order
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the section
+        title:
+          type: string
+          description: Section title
+        content:
+          type: string
+          description: The main content of the section in Markdown format
+        order:
+          type: integer
+          description: Position in the chapter sequence
+        subsections:
+          type: array
+          items:
+            $ref: '#/components/schemas/Subsection'
+        navigationPath:
+          type: string
+          description: The navigation path for this section
+
+    Subsection:
+      type: object
+      required:
+        - id
+        - title
+        - order
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the subsection
+        title:
+          type: string
+          description: Subsection title
+        content:
+          type: string
+          description: The main content of the subsection in Markdown format
+        order:
+          type: integer
+          description: Position in the section sequence
+        relatedSections:
+          type: array
+          items:
+            type: string
+          description: IDs of related sections for cross-referencing
+
+    Citation:
+      type: object
+      required:
+        - id
+        - type
+        - title
+        - year
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the citation
+        type:
+          type: string
+          enum: [book, journal, web, thesis, conference, report]
+          description: Type of source
+        authors:
+          type: array
+          items:
+            type: string
+          description: List of authors
+        title:
+          type: string
+          description: Title of the work
+        journal:
+          type: string
+          description: Journal name (for journal articles)
+        publisher:
+          type: string
+          description: Publisher information
+        year:
+          type: integer
+          description: Publication year
+        pages:
+          type: string
+          description: Page range (for journal articles)
+        doi:
+          type: string
+          description: Digital Object Identifier
+        url:
+          type: string
+          description: URL to the source
+        apaFormatted:
+          type: string
+          description: APA-style formatted citation
+        accessDate:
+          type: string
+          format: date
+          description: Date the source was accessed
+
+    QualityCheck:
+      type: object
+      required:
+        - id
+        - type
+        - target
+        - status
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the quality check
+        type:
+          type: string
+          enum: [clarity, accuracy, reproducibility, citation_validity, link_validity]
+          description: Type of check
+        target:
+          type: string
+          description: ID of the target content element
+        status:
+          type: string
+          enum: [pending, passed, failed, needs_revision]
+          description: Current status
+        comments:
+          type: string
+          description: Additional comments or notes
+        timestamp:
+          type: string
+          format: date-time
+          description: When the check was performed
+        reviewer:
+          type: string
+          description: ID of the reviewer

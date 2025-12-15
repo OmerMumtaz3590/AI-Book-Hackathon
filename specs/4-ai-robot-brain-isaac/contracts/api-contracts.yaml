@@ -1,0 +1,295 @@
+# API Contracts: AI-Robot Brain (NVIDIA Isaac)
+
+## Simulation Management API
+
+### Create Simulation Environment
+**Endpoint**: `POST /api/simulations`
+**Description**: Create a new simulation environment with specified parameters
+
+**Request Body**:
+```json
+{
+  "name": "string",
+  "scene_description": "string",
+  "lighting_conditions": {
+    "ambient_intensity": "number",
+    "light_sources": ["array of light configurations"]
+  },
+  "physics_properties": {
+    "gravity": {
+      "x": "number",
+      "y": "number",
+      "z": "number"
+    },
+    "friction": "number"
+  }
+}
+```
+
+**Response (201)**:
+```json
+{
+  "id": "string",
+  "name": "string",
+  "status": "created",
+  "created_at": "timestamp"
+}
+```
+
+### Generate Synthetic Data
+**Endpoint**: `POST /api/simulations/{simulation_id}/synthetic-data`
+**Description**: Generate synthetic sensor data from the simulation environment
+
+**Request Body**:
+```json
+{
+  "data_types": ["rgb", "depth", "segmentation"],
+  "camera_configurations": [
+    {
+      "position": {"x": "number", "y": "number", "z": "number"},
+      "orientation": {"x": "number", "y": "number", "z": "number", "w": "number"}
+    }
+  ],
+  "quantity": "integer"
+}
+```
+
+**Response (201)**:
+```json
+{
+  "id": "string",
+  "simulation_id": "string",
+  "generated_samples": "integer",
+  "status": "processing"
+}
+```
+
+## Perception API
+
+### Start VSLAM Processing
+**Endpoint**: `POST /api/perception/vslam/start`
+**Description**: Start hardware-accelerated VSLAM processing
+
+**Request Body**:
+```json
+{
+  "camera_sources": ["array of camera topic names"],
+  "processing_config": {
+    "tracking_accuracy": "number",
+    "mapping_quality": "number",
+    "loop_closure_enabled": "boolean"
+  }
+}
+```
+
+**Response (200)**:
+```json
+{
+  "pipeline_id": "string",
+  "status": "running",
+  "gpu_usage": "number"
+}
+```
+
+### Get Perception Results
+**Endpoint**: `GET /api/perception/results/{pipeline_id}`
+**Description**: Retrieve latest perception results from the pipeline
+
+**Response (200)**:
+```json
+{
+  "pipeline_id": "string",
+  "timestamp": "timestamp",
+  "pose_estimation": {
+    "position": {"x": "number", "y": "number", "z": "number"},
+    "orientation": {"x": "number", "y": "number", "z": "number", "w": "number"}
+  },
+  "3d_map": "map_data_object",
+  "object_detections": [
+    {
+      "class": "string",
+      "confidence": "number",
+      "position": {"x": "number", "y": "number", "z": "number"}
+    }
+  ]
+}
+```
+
+## Navigation API
+
+### Request Navigation Path
+**Endpoint**: `POST /api/navigation/path`
+**Description**: Request a navigation path for bipedal locomotion
+
+**Request Body**:
+```json
+{
+  "start_pose": {
+    "position": {"x": "number", "y": "number", "z": "number"},
+    "orientation": {"x": "number", "y": "number", "z": "number", "w": "number"}
+  },
+  "goal_pose": {
+    "position": {"x": "number", "y": "number", "z": "number"},
+    "orientation": {"x": "number", "y": "number", "z": "number", "w": "number"}
+  },
+  "robot_config": {
+    "kinematic_constraints": {
+      "step_height": "number",
+      "step_length": "number",
+      "foot_separation": "number"
+    }
+  }
+}
+```
+
+**Response (200)**:
+```json
+{
+  "path_id": "string",
+  "status": "success",
+  "waypoints": [
+    {
+      "position": {"x": "number", "y": "number", "z": "number"},
+      "orientation": {"x": "number", "y": "number", "z": "number", "w": "number"},
+      "footstep_type": "string"
+    }
+  ],
+  "execution_time": "number"
+}
+```
+
+### Execute Navigation
+**Endpoint**: `POST /api/navigation/execute/{path_id}`
+**Description**: Execute a planned navigation path
+
+**Request Body**:
+```json
+{
+  "execution_config": {
+    "speed_factor": "number",
+    "safety_margin": "number",
+    "replanning_enabled": "boolean"
+  }
+}
+```
+
+**Response (200)**:
+```json
+{
+  "execution_id": "string",
+  "status": "executing",
+  "estimated_completion": "timestamp"
+}
+```
+
+## Humanoid Control API
+
+### Set Joint Commands
+**Endpoint**: `POST /api/humanoid/{robot_id}/joints/command`
+**Description**: Send joint position/velocity commands to the humanoid
+
+**Request Body**:
+```json
+{
+  "joint_commands": [
+    {
+      "joint_name": "string",
+      "position": "number",
+      "velocity": "number",
+      "effort": "number"
+    }
+  ],
+  "duration": "number"
+}
+```
+
+**Response (200)**:
+```json
+{
+  "command_id": "string",
+  "status": "command_sent",
+  "timestamp": "timestamp"
+}
+```
+
+### Get Humanoid State
+**Endpoint**: `GET /api/humanoid/{robot_id}/state`
+**Description**: Get current state of the humanoid robot
+
+**Response (200)**:
+```json
+{
+  "robot_id": "string",
+  "timestamp": "timestamp",
+  "base_pose": {
+    "position": {"x": "number", "y": "number", "z": "number"},
+    "orientation": {"x": "number", "y": "number", "z": "number", "w": "number"}
+  },
+  "joint_states": [
+    {
+      "joint_name": "string",
+      "position": "number",
+      "velocity": "number",
+      "effort": "number"
+    }
+  ],
+  "stability_metrics": {
+    "center_of_mass": {"x": "number", "y": "number", "z": "number"},
+    "zero_moment_point": {"x": "number", "y": "number"},
+    "support_polygon": "polygon_data"
+  }
+}
+```
+
+## Integration API
+
+### Get Integrated System Status
+**Endpoint**: `GET /api/integration/status`
+**Description**: Get overall status of the integrated perception-navigation system
+
+**Response (200)**:
+```json
+{
+  "system_id": "string",
+  "timestamp": "timestamp",
+  "perception_status": "string", // idle, tracking, mapping, error
+  "navigation_status": "string", // idle, planning, executing, error
+  "humanoid_status": "string", // static, walking, balancing, emergency_stop
+  "performance_metrics": {
+    "vslam_fps": "number",
+    "perception_latency": "number",
+    "navigation_success_rate": "number"
+  }
+}
+```
+
+### Execute Integrated Task
+**Endpoint**: `POST /api/integration/task`
+**Description**: Execute a high-level task using integrated perception and navigation
+
+**Request Body**:
+```json
+{
+  "task_type": "string", // navigate_to_object, explore_area, follow_path
+  "task_parameters": {
+    "target_object": "string",
+    "target_area": "string",
+    "navigation_goal": {
+      "position": {"x": "number", "y": "number", "z": "number"}
+    }
+  },
+  "safety_constraints": {
+    "max_planning_time": "number",
+    "min_safety_distance": "number"
+  }
+}
+```
+
+**Response (200)**:
+```json
+{
+  "task_id": "string",
+  "status": "initiated",
+  "estimated_completion": "timestamp"
+}
+```
