@@ -11,15 +11,15 @@ const config = {
   favicon: 'img/favicon.ico',
 
   // Set the production url of your site here
-  url: 'https://ai-spec-book.vercel.app',
+  url: 'https://OmerMumtaz3590.github.io',
   // Set the /<baseUrl>/ pathname under which your site is served
   // For GitHub pages deployment, it is often '/<projectName>/'
-  baseUrl: '/',
+  baseUrl: '/AI-Book-Hackathon/',
 
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
-  organizationName: 'agentic-ai', // Usually your GitHub org/user name.
-  projectName: 'ai-spec-book', // Usually your repo name.
+  organizationName: 'OmerMumtaz3590', // Usually your GitHub org/user name.
+  projectName: 'AI-Book-Hackathon', // Usually your repo name.
 
   onBrokenLinks: 'throw',
   onBrokenMarkdownLinks: 'warn',
